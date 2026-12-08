@@ -1,7 +1,7 @@
 ---
 title: "AI Use and Verification"
 description: "A concise record of AI-supported work on this project."
-author: "Nikita Gallegos, Gavin Dribnak"
+author: "Nikita Gallegos and Gavin Dribnak"
 ---
 
 This page is a work log, not a second report. Short bullets are welcome. It is separate from the final case study and does not count toward the 750 to 1,000 word range.
@@ -75,3 +75,6 @@ We accepted the template that the AI put together
 We added a few things like the Assumption analysis part
 - **Rejected or corrected:** 
 We wanted to make the plots a little better looking as the one that the AI gave us was a little hard to read. We also filled in the code because it did not do that for us.
+
+# Other AI Uses
+> I asked it to help with the bound issue and it made a section for it. "As an additional implementation, add a section for assumption analysis that takes care of the fact that Mental Health Index has an upper limit" was the prompt that we used. It appeared to be accurate so no other changes were made.

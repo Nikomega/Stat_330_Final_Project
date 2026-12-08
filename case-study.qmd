@@ -1,6 +1,6 @@
 ---
-title: "Prediction of Mental Health Score Based on Significant Predictors"
-subtitle: ""
+title: "Prediction of Mental Health Scores in Students Based on Significant Predictors"
+subtitle: "A Statistical Analysis of Factors Influencing Mental Health"
 author: "Nikita Gallegos and Gavin Dribnak"
 format: pdf
 
@@ -255,7 +255,6 @@ summary(slope_test)
 confint(slope_test)
 ```
 
-> Your answer here.
 
 
 #### Does the interaction model statistically predict better than the no interaction model?
@@ -404,9 +403,7 @@ inf_students |>
 plot(final_mod, which = 5)
 ```
 
-> Your response here.
-
-We observe no instance that practically significantly deviates from the other's nor holds significant magnitude in Cook's distance.
+> We observe no instance that practically significantly deviates from the other's nor holds significant magnitude in Cook's distance.
 
 #  Diagnose multicollinearity
 
@@ -434,14 +431,13 @@ c(max_vif = max(vifs), mean_vif = mean(vifs))
 
 #### Interpret coefficients
 
-> Your answer here.
+> The coefficient for Daily Usage Hours, -2.3333, indicates that for every additional hour spent on social media per day, the predicted Mental Health Index decreases by approximately 2.33 points, holding all other variables constant. This suggests that higher social media usage is associated with poorer mental health outcomes.
 
-7. Interpret the coefficient for `PPGDP`. You do not need to un-transform anything or interpret this in the percentage-change framework. You can write something like "for every one-unit increase in per person GDP (log scale)" in your response.
+> The coefficient for Sleep Duration Hours, 3.0753, indicates that for every additional hour of sleep per night, the predicted Mental Health Index increases by approximately 3.08 points, holding the other predictors constant. This suggests that longer sleep duration is associated with better mental health.
 
-> Your answer here.
+> The coefficient for Perceived Stress Score, -0.4176, indicates that for each one-unit increase in stress score, the predicted Mental Health Index decreases by about 0.42 points, assuming all other variables remain constant. This negative relationship suggests that higher levels of perceived stress are associated with poorer mental health outcomes.
 
-
-> Your answer here.
+> The intercept, 77.2626, represents the predicted Mental Health Index when Daily Usage Hours, Sleep Duration Hours, and Perceived Stress Score are all equal to zero. While this value is not practically meaningful because such conditions are unrealistic, it serves as the baseline from which the effects of the predictors are measured
 
 
 #### Margin of Error: conf and pred intervals
@@ -450,8 +446,6 @@ c(max_vif = max(vifs), mean_vif = mean(vifs))
 # Coefficient intervals are in Mental Health Index points per predictor unit.
 confint(final_mod, level = 0.95)
 ```
-
-> Your answer here.
 
 
 ####  Create a 95% prediction interval for the life expectancy of a new country in the OECD with a per person GDP (log scale) of 9.5. Print the result and briefly interpret the interval. Use `predict()`.
@@ -472,7 +466,7 @@ predict(reduced_mental_health_lm, newdata = new_student,
         interval = "prediction", level = 0.95)
 ```
 
-> Your answer here.
+> For a student with the specified social media usage, sleep duration, and perceived stress levels, the model predicts a Mental Health Index of 78.4. The 95% prediction interval ranges from 65.2 to 91.6, meaning that a future student's actual Mental Health Index is expected to fall within this range 95% of the time. The relatively wide interval reflects natural variation among individuals that cannot be fully explained by the predictors included in the model.
 
 
 #### Visualizing the Model
@@ -508,7 +502,7 @@ ggplot(data, aes(Daily_Usage_Hours, Mental_Health_Index,
   theme_minimal()
 ```
 
-> Your answer here.
+
 
 #### 20. Example predictions
 
@@ -531,11 +525,11 @@ bind_cols(
 )
 ```
 
-> Your answer here.
-
 
 #### 21. Brief summary.
 
-> Your answer here.
+> This case study examined how social media usage, sleep duration, and perceived stress relate to mental health. Using regression modeling and variable selection techniques, we found that daily social media use, sleep duration, and stress levels were the strongest predictors of Mental Health Index scores. The final model showed that increased social media usage and higher stress levels were associated with lower mental health scores, while longer sleep duration was associated with higher scores.
 
+From a practical perspective, the results suggest that lifestyle factors play an important role in overall mental well-being. Among the variables studied, sleep had the strongest positive association with mental health, while social media use and stress had negative associations. Although the model cannot capture every factor that influences mental health, it provides meaningful insight into trends within the dataset and allows for reasonable predictions of Mental Health Index scores.
 
+Overall, this analysis demonstrates how statistical modeling can be used to identify important relationships in real-world data and translate those findings into actionable information. The results highlight the potential benefits of maintaining healthy sleep habits, managing stress, and being mindful of social media usage as factors that may contribute to improved mental well-being.
