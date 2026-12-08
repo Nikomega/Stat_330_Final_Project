@@ -30,63 +30,17 @@ $\hat{y}=-0.00159(\text{Age}) - 2.32850(\text{Daily_Usage_Hours}) - 0.08964(\tex
 ## My decisions
 
 - **Accepted:**
-def predict_mental_health(
-    age,
-    daily_usage_hours,
-    weekend_extra_hours,
-    sleep_duration_hours,
-    sleep_quality_score,
-    late_night_usage,
-    perceived_stress_score,
-    gpa
-):
-    late_night = 1 if late_night_usage else 0
 
-    prediction = (
-        -0.00159 * age
-        - 2.32850 * daily_usage_hours
-        - 0.08964 * weekend_extra_hours
-        + 3.13349 * sleep_duration_hours
-        - 0.15275 * sleep_quality_score
-        - 0.05019 * late_night
-        - 0.41275 * perceived_stress_score
-        + 0.34146 * gpa
-    )
-
-    return prediction
-
-
-age = float(input("Age: "))
-daily_usage = float(input("Daily Usage Hours: "))
-weekend_extra = float(input("Weekend Extra Hours: "))
-sleep_duration = float(input("Sleep Duration Hours: "))
-sleep_quality = float(input("Sleep Quality Score: "))
-late_night = input("Late Night Usage (y/n): ").lower() == "y"
-stress = float(input("Perceived Stress Score: "))
-gpa = float(input("GPA: "))
-
-result = predict_mental_health(
-    age,
-    daily_usage,
-    weekend_extra,
-    sleep_duration,
-    sleep_quality,
-    late_night,
-    stress,
-    gpa
-)
-
-print(f"\nPredicted Mental Health Score: {result:.2f}")
 - **Changed:** 
-I didn't change anything since I struggle with python and this worked. Thought I want to make some changes based on usability and defining what each thing is.
-- **Rejected or corrected:** 
-It wanted me to make some other app that would work in positron using streamlit
 
-**Connection to the final case study:** Identify where the extension's method and result appear on the final page and how they strengthen the course-based analysis.
+- **Rejected or corrected:** 
+
+
+**Connection to the final case study:** This allows us to use the prediction model to essentially predict how much these significant factors will affect mental health. It helps to make the results easily understandable, as well as visualize the effect.
 
 ## Independent verification
 
-1. **Check and result:** Replace with an official source, diagnostic, simulation, manual calculation, comparison with a known method, or another suitable check.
+1. **Check and result:** I ran the python script that it gave us 
 2. **Check and result:** Replace with a different check and what you learned.
 
 Link or cite verification sources where appropriate. A second AI response does not count as independent verification.
@@ -98,3 +52,21 @@ Link or cite verification sources where appropriate. A second AI response does n
 ## Other AI use, if any
 
 **Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.**
+
+**AI system and date:** Copilot
+
+## Substantive prompts
+
+Paste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.
+
+> "Use my Homework 4 to generate a template for the Final Project, make sure there are sections for interaction analysis, don't do the analysis nor complete the code"
+
+
+## My decisions
+
+- **Accepted:**
+We accepted the template that the AI put together
+- **Changed:** 
+We added a few things like the Assumption analysis part
+- **Rejected or corrected:** 
+We wanted to make the plots a little better looking as the one that the AI gave us was a little hard to read. We also filled in the code because it did not do that for us.
