@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Gavin Dribnak and Nikita Gallegos">
-<meta name="dcterms.date" content="2026-11-30">
+<meta name="dcterms.date" content="2026-12-08">
 
 <title>Predicting Mental Health in young adults in teenagers according to social media and sleep habits. – STAT 330 Portfolio</title>
 <style>
@@ -2844,7 +2844,7 @@ font-size: 0.88rem;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 30, 2026</p>
+      <p class="date">December 8, 2026</p>
     </div>
   </div>
   
@@ -2955,15 +2955,8 @@ F-statistic:  2173 on 8 and 4360 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 <section id="a-new-direction-with-ai" class="level2">
 <h2 class="anchored" data-anchor-id="a-new-direction-with-ai">A new direction with AI</h2>
-<p><strong>Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.</strong></p>
-<div class="cell">
-<details class="code-fold">
-<summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Implement the verified extension or show its most useful result.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<p>Our AI idea is using it to make an app where we can input the correct data into fields and have the app give us the predicted mental health index effect. We will be able to confirm that the AI is making a good app through confirming code, as well as making sure it can be easily used.</p>
-<p>Details are in the <a href="./ai-use.html">AI-use record</a>.</p>
+<p>To make the course-based regression easier to explore, we used Microsoft Copilot to help build a Shiny app that applies the final additive model to user-entered daily social media use, sleep duration, and perceived stress. The app displays a predicted Mental Health Index, places it against the dataset distribution, and shows a meter and predictor contribution chart. For its default inputs (5 hours of daily use, 7 hours of sleep, and a stress score of 15), the model predicts about <strong>80.9</strong>. This is an association-based prediction from the fitted model, not a clinical assessment or causal estimate.</p>
+<p>See the <a href="https://github.com/Nikomega/Stat_330_Final_Project/blob/main/MentalHealthShinyApp.R">Shiny app source on GitHub</a>, the full <a href="./case-study.html">case study</a>, and the <a href="./ai-use.html">AI-use and verification record</a> for the model, prompts, decisions, and checks. The model was fit to the <a href="https://www.kaggle.com/datasets/harishyadav0506/impact-of-social-media-on-life">Social Media Impact on Life dataset</a> by Harish Yadav; the project includes a local copy for reproducibility.</p>
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
@@ -2973,7 +2966,7 @@ F-statistic:  2173 on 8 and 4360 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 <section id="ai-disclosure-and-sources" class="level2">
 <h2 class="anchored" data-anchor-id="ai-disclosure-and-sources">AI disclosure and sources</h2>
-<p><a href="./ai-use.html">AI-use record</a></p>
+<p>AI assistance was documented for Microsoft Copilot (November 27, 2026) and ChatGPT (December 8, 2026). The <a href="./ai-use.html">AI-use record</a> lists the prompts, group decisions, and verification notes. The project’s prediction app is available as <a href="https://github.com/Nikomega/Stat_330_Final_Project/blob/main/MentalHealthShinyApp.R">R source code</a>; it is not linked as a hosted app.</p>
 
 
 </section>

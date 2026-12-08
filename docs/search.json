@@ -109,7 +109,7 @@
     "href": "index.html#a-new-direction-with-ai",
     "title": "Predicting Mental Health in young adults in teenagers according to social media and sleep habits.",
     "section": "A new direction with AI",
-    "text": "A new direction with AI\nExplain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.\n\n\nShow code\n# Implement the verified extension or show its most useful result.\n\n\nOur AI idea is using it to make an app where we can input the correct data into fields and have the app give us the predicted mental health index effect. We will be able to confirm that the AI is making a good app through confirming code, as well as making sure it can be easily used.\nDetails are in the AI-use record."
+    "text": "A new direction with AI\nTo make the course-based regression easier to explore, we used Microsoft Copilot to help build a Shiny app that applies the final additive model to user-entered daily social media use, sleep duration, and perceived stress. The app displays a predicted Mental Health Index, places it against the dataset distribution, and shows a meter and predictor contribution chart. For its default inputs (5 hours of daily use, 7 hours of sleep, and a stress score of 15), the model predicts about 80.9. This is an association-based prediction from the fitted model, not a clinical assessment or causal estimate.\nSee the Shiny app source on GitHub, the full case study, and the AI-use and verification record for the model, prompts, decisions, and checks. The model was fit to the Social Media Impact on Life dataset by Harish Yadav; the project includes a local copy for reproducibility."
   },
   {
     "objectID": "index.html#data",
@@ -123,7 +123,7 @@
     "href": "index.html#ai-disclosure-and-sources",
     "title": "Predicting Mental Health in young adults in teenagers according to social media and sleep habits.",
     "section": "AI disclosure and sources",
-    "text": "AI disclosure and sources\nAI-use record"
+    "text": "AI disclosure and sources\nAI assistance was documented for Microsoft Copilot (November 27, 2026) and ChatGPT (December 8, 2026). The AI-use record lists the prompts, group decisions, and verification notes. The project’s prediction app is available as R source code; it is not linked as a hosted app."
   },
   {
     "objectID": "case-study.html",
