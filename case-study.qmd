@@ -2,9 +2,8 @@
 title: "Prediction of Mental Health Score Based on Significant Predictors"
 subtitle: ""
 author: "Nikita Gallegos and Gavin Dribnak"
-format:
-  html:
-    embed-resources: true
+format: pdf
+
 ---
 
 ```{r setup, include=FALSE}
