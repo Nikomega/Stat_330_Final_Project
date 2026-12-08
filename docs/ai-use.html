@@ -2753,6 +2753,10 @@ font-size: 0.88rem;
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Index</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./case-study.html"> 
 <span class="menu-text">Case Study</span></a>
   </li>  
@@ -2825,9 +2829,9 @@ font-size: 0.88rem;
 <section id="starting-point" class="level2">
 <h2 class="anchored" data-anchor-id="starting-point">Starting point</h2>
 <p><strong>AI system and date:</strong> Copilot, 11/27/2026</p>
-<p><strong>Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.</strong></p>
 <p>How do social media, sleep, and academic performance affect mental health in teenagers and young adults? College students would benefit from these findings, since mental health is an important driver of happiness.</p>
 <p>We plan on using the model that we make to make an app where we can input information associated with the predictors used in the model to predict mental health effects.</p>
+<p>The intended and final model is an additive model with 4 coefficients including the intercept.</p>
 <p><span class="math display">\[\widehat{\text{Mental Health Index}}
 =
 77.2626
@@ -2837,7 +2841,6 @@ font-size: 0.88rem;
 </section>
 <section id="substantive-prompts" class="level2">
 <h2 class="anchored" data-anchor-id="substantive-prompts">Substantive prompts</h2>
-<p>Paste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.</p>
 <blockquote class="blockquote">
 <p>Could you make me a python app that would take this information from someone and be able to predict the mental health effect?</p>
 </blockquote>
@@ -2848,9 +2851,9 @@ font-size: 0.88rem;
 <section id="my-decisions" class="level2">
 <h2 class="anchored" data-anchor-id="my-decisions">My decisions</h2>
 <ul>
-<li><strong>Accepted:</strong> We kept most of the code</li>
-<li><strong>Changed:</strong> I had it add a histogram as well as a mental health meter</li>
-<li><strong>Rejected or corrected:</strong> There was some naming conventions that I changed so it make a little more sense to a user.</li>
+<li><p><strong>Accepted:</strong> We kept most of the code</p></li>
+<li><p><strong>Changed:</strong> I had it add a histogram as well as a mental health meter</p></li>
+<li><p><strong>Rejected or corrected:</strong> There was some naming conventions that I changed so it make a little more sense to a user.</p></li>
 </ul>
 <p><strong>Connection to the final case study:</strong> This allows us to use the prediction model to essentially predict how much these significant factors will affect mental health. It helps to make the results easily understandable, as well as visualize the effect.</p>
 </section>
@@ -2863,12 +2866,10 @@ font-size: 0.88rem;
 </section>
 <section id="remaining-limitation" class="level2">
 <h2 class="anchored" data-anchor-id="remaining-limitation">Remaining limitation</h2>
-<p><strong>State one important uncertainty, failure mode, or limitation that remains.</strong></p>
 <p>The app and model predict Mental Health Index scores higuer than 100, which is the maximum value.</p>
 </section>
 <section id="other-ai-use-if-any" class="level2">
 <h2 class="anchored" data-anchor-id="other-ai-use-if-any">Other AI use, if any</h2>
-<p><strong>Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.</strong></p>
 <p>Asked AI to “Inform us on the 3 most important weaknesses on our project, if any, according to rubric”</p>
 <p><strong>AI system and date:</strong> ChatGPT, 12/08/2026</p>
 </section>

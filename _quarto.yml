@@ -16,6 +16,8 @@ website:
     foreground: light
     collapse: true
     left:
+      - text: "Index"
+        href: index.qmd
       - text: "Case Study"
         href: case-study.qmd
       - text: "AI Use"

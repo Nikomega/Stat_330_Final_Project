@@ -10,11 +10,11 @@ This page is a work log, not a second report. Short bullets are welcome. It is s
 
 **AI system and date:** Copilot, 11/27/2026
 
-**Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.**
-
 How do social media, sleep, and academic performance affect mental health in teenagers and young adults? College students would benefit from these findings, since mental health is an important driver of happiness.
 
 We plan on using the model that we make to make an app where we can input information associated with the predictors used in the model to predict mental health effects.
+
+The intended and final model is an additive model with 4 coefficients including the intercept.
 
 $$\widehat{\text{Mental Health Index}}
 =
@@ -25,23 +25,23 @@ $$\widehat{\text{Mental Health Index}}
 
 ## Substantive prompts
 
-Paste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.
-
 > Could you make me a python app that would take this information from someone and be able to predict the mental health effect?
 
 > There is this app that my professor made, could you implement what we wanted to do with the python script but do it in this format instead?
-
 
 ## My decisions
 
 - **Accepted:**
 We kept most of the code
+
 - **Changed:** 
 I had it add a histogram as well as a mental health meter
+
 - **Rejected or corrected:** 
 There was some naming conventions that I changed so it make a little more sense to a user.
 
-**Connection to the final case study:** This allows us to use the prediction model to essentially predict how much these significant factors will affect mental health. It helps to make the results easily understandable, as well as visualize the effect.
+**Connection to the final case study:** 
+This allows us to use the prediction model to essentially predict how much these significant factors will affect mental health. It helps to make the results easily understandable, as well as visualize the effect.
 
 ## Independent verification
 
@@ -50,14 +50,9 @@ There was some naming conventions that I changed so it make a little more sense 
 
 ## Remaining limitation
 
-**State one important uncertainty, failure mode, or limitation that remains.**
-
 The app and model predict Mental Health Index scores higuer than 100, which is the maximum value. 
 
-
 ## Other AI use, if any
-
-**Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.**
 
 Asked AI to "Inform us on the 3 most important weaknesses on our project, if any, according to rubric"
 
