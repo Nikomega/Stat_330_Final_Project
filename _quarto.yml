@@ -3,6 +3,7 @@ project:
   output-dir: docs
   render:
     - index.qmd
+    - case-study.qmd
     - ai-use.qmd
   resources:
     - .nojekyll
@@ -16,7 +17,7 @@ website:
     collapse: true
     left:
       - text: "Case Study"
-        href: index.qmd
+        href: case-study.qmd
       - text: "AI Use"
         href: ai-use.qmd
   back-to-top-navigation: true
