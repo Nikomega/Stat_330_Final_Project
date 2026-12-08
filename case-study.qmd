@@ -283,13 +283,13 @@ final_mod <- lm(
 )
 ```
 
-For the LINE diagnostics below, the final model is the interaction model selected above. The diagnostics evaluate whether its residual assumptions are reasonable for these data.
+For the LINE diagnostics below, the final model is the additive model selected above. The diagnostics evaluate whether its residual assumptions are reasonable for this dataset.
 
 ### Checking Assumptions
 
-## Bounded response and possible ceiling effect (AI implementation)
+## Bounded response and possible ceiling effect (*AI implementation*)
 
-The Mental Health Index is bounded above by 100. A pile-up at that limit could compress the upper tail and affect the linear model's residual pattern. Check how many observations reach the limit and how many are close to it, then inspect the response distribution:
+*The Mental Health Index is bounded above by 100. A pile-up at that limit could compress the upper tail and affect the linear model's residual pattern. Check how many observations reach the limit and how many are close to it, then inspect the response distribution:*
 
 ```{r, fig.align='center'}
 ceiling_check <- data |>
@@ -317,7 +317,10 @@ ggplot(data, aes(x = Mental_Health_Index)) +
   theme_minimal()
 ```
 
-In this dataset, the observed maximum is 98 and no students score exactly 100, so there is no direct pile-up at the upper limit. The index is still bounded, so check the residual and fitted-value plots for compression near the top of the scale; a linear model can also produce predictions outside 0–100. If boundary compression is substantial, consider a model designed for bounded outcomes and compare its fitted values and diagnostics with the linear model.
+*In this dataset, the observed maximum is 98 and no students score exactly 100, so there is no direct pile-up at the upper limit. The index is still bounded, so check the residual and fitted-value plots for compression near the top of the scale; a linear model can also produce predictions outside 0–100. If boundary compression is substantial, consider a model designed for bounded outcomes and compare its fitted values and diagnostics with the linear model.*
+
+Our final desicion was to not implement another model, since the boundary compression is not substantial.
+
 
 # Linearity
 
@@ -327,11 +330,11 @@ car::avPlots(final_mod)
 ```
 
 
-The final model satisfies linearity, since all its predictors follow a straight shape, even if they show spread.
+> We observe that the final model satisfies linearity, since all its predictors follow a straight shape, even if they show spread.
 
 # Independence
 
-There's no indication that one students Sleep Quality, Perceived Stress and Sleep Duration would restrict or affect the state of these indicators in another student, since they bare not reported to belong to the same family or household.
+There's no indication that one students Sleep Quality, Perceived Stress and Sleep Duration would restrict or affect the state of these indicators in another student, since they were not reported to belong to the same family or household.
 
 # Normality of errors
 
@@ -350,7 +353,7 @@ shapiro.test(resid(final_mod))
 ```
 
 
-We observe slight deviations at both ends of the Normal Q-Q plot, but not strong enough to be concerning. The shapiro test, concludes that the residuals are not normaly distributed with a p-value of almost 0, but that is expected of it's sensibility to large datasets. According to what we observe in the plots, we conclude that the model aproximately satisfies normality.
+> We observe slight deviations at both ends of the Normal Q-Q plot, but not strong enough to be concerning. The shapiro test, concludes that the residuals are not normaly distributed with a p-value of almost 0, but that is expected of it's sensibility to large datasets. According to what we observe in the plots, we conclude that the model aproximately satisfies normality.
 
 # Equal variance
 
@@ -372,9 +375,7 @@ data |>
 lmtest::bptest(final_mod)
 ```
 
-## Needs revision.
-
-Furthermore, the breughm-pagan test concludes that the variance is statistically significantly constant with a p-value of 0.009759 on alpha level 0.05. Nevertheless the plot of standardized residuals shows no funnel shape in variance and it shows equal variance along the line, with an abnormal small behaviour at the right end caused by the bounded nature of the response variable, which is also not normaly distributed and discrete. We estimate that the model closely satisfies equal variance. 
+> Furthermore, the breughm-pagan test concludes that the variance is statistically significantly not constant with a p-value of 0.009759 on alpha level 0.05. Nevertheless the plot of standardized residuals shows no funnel shape in variance and it shows equal variance along the line, with an abnormal small behaviour at the right end caused by the bounded nature of the response variable, which is also not normaly distributed and discrete. We estimate that the model closely satisfies equal variance. 
 
 
 # Influential observations
@@ -428,6 +429,8 @@ round(vifs, 2)
 c(max_vif = max(vifs), mean_vif = mean(vifs))
 ```
 
+>
+
 
 #### Interpret coefficients
 
@@ -437,7 +440,7 @@ c(max_vif = max(vifs), mean_vif = mean(vifs))
 
 > The coefficient for Perceived Stress Score, -0.4176, indicates that for each one-unit increase in stress score, the predicted Mental Health Index decreases by about 0.42 points, assuming all other variables remain constant. This negative relationship suggests that higher levels of perceived stress are associated with poorer mental health outcomes.
 
-> The intercept, 77.2626, represents the predicted Mental Health Index when Daily Usage Hours, Sleep Duration Hours, and Perceived Stress Score are all equal to zero. While this value is not practically meaningful because such conditions are unrealistic, it serves as the baseline from which the effects of the predictors are measured
+> The intercept, 77.2626, represents the predicted Mental Health Index when Daily Usage Hours, Sleep Duration Hours, and Perceived Stress Score are all equal to zero. While this value is not practically meaningful because a person who does not sleep and has no perceived stress is an unrealistic condition, it serves as the baseline from which the effects of the predictors are measured.
 
 
 #### Margin of Error: conf and pred intervals
