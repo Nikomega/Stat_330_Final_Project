@@ -27,7 +27,7 @@ Sleep Duration       |  In hours
 Sleep Quality        |  Self reported score
 Perceived Stress     |  Self Reported Score
 Academic Performance |  GPA 
-Late-Night Use       |. Yes/NO
+Late-Night Use       |  Yes/NO
 
 
 
@@ -199,7 +199,7 @@ We conslude that in the interaction model, the selected features are still signi
 
 #### Theoretical Model: With interaction
 
-Let $L_i=1$ when student $i$ reports late-night use and $0$ otherwise. With no late-night use as the reference group, the fitted model is
+Let $\mathrm{LateNightUsage}_i=1$ when student $i$ reports late-night use and $0$ otherwise. With no late-night use as the reference group, the fitted model is
 
 $$
 \begin{aligned}
@@ -207,10 +207,10 @@ $$
 + \beta_1\mathrm{DailyUse}_i
 + \beta_2\mathrm{SleepDuration}_i
 + \beta_3\mathrm{PerceivedStress}_i
-+ \beta_4 L_i \\
-&+ \beta_5(\mathrm{DailyUse}_i L_i)
-+ \beta_6(\mathrm{SleepDuration}_i L_i)
-+ \beta_7(\mathrm{PerceivedStress}_i L_i).
++ \beta_4 \mathrm{LateNightUsage}_i \\
+&+ \beta_5(\mathrm{DailyUse}_i:\mathrm{LateNightUsage}_i)
++ \beta_6(\mathrm{SleepDuration}_i:\mathrm{LateNightUsage}_i)
++ \beta_7(\mathrm{PerceivedStress}_i:\mathrm{LateNightUsage}_i).
 \end{aligned}
 $$
 
@@ -235,7 +235,36 @@ The coefficient estimates, are displayed here:
 round(coef(reduced_mental_health_lm_int), 6)
 ```
 
-#### Are the interactions statitically significant?
+
+
+#### Optional. Contrast vector for Late Night Use slope minus No Late Night Use slope.
+
+```{r, fig.align='center'}
+# Compare the daily-hours slope for Yes versus No late-night use.
+coef_order <- names(coef(mental_health_lm_int))
+coef_order
+
+slope_contrast <- matrix(
+  0, nrow = 1, ncol = length(coef_order),
+  dimnames = list("Daily-hours slope: Yes minus No", coef_order)
+)
+slope_contrast[1, "Daily_Usage_Hours:Late_Night_UsageYes"] <- 1
+slope_contrast
+
+slope_test <- glht(mental_health_lm_int, linfct = slope_contrast)
+summary(slope_test)
+confint(slope_test)
+```
+
+> Your answer here.
+
+The p-value if the test is 0.0122.
+
+There is evidence that the effect of 'PPGDP' on average Life Expectancy differs between OECD countries and African countries, since the p_value for the test of their difference is less than 0.05.
+
+#### Does the interaction model statistically predict better than the no interaction model?
+
+We proceed to test whether the interaction coefficients are statistically different than 0, by comparing the additive model with the interaction model through an F-test:
 
 $H_0:\beta_{\text{DailyUse}\times\text{LateNight}}=\beta_{\text{SleepDuration}\times\text{LateNight}}=\beta_{\text{PerceivedStress}\times\text{LateNight}}=0 \qquad \text{versus} \qquad H_A:\text{at least one interaction coefficient is not 0}.$
 
@@ -244,12 +273,22 @@ $H_0:\beta_{\text{DailyUse}\times\text{LateNight}}=\beta_{\text{SleepDuration}\t
 anova(reduced_mental_health_lm, reduced_mental_health_lm_int)
 ```
 
-> Your conclusion here.
+Through our F-test, we conclude that the interaction coefficients are not statistically significant for explaining Mental Health Index, with a p_value of 0.05393 > 0.05.
 
+In accordance with our results, we conclude that the interaction model is not appropiate and that a model without Late_Night_Usage as a predictor should be fitted, as the LASSO regularization initialy suggested.
 
 ### Final Model:
 
+```{r}
+final_mod <- lm(
+  Mental_Health_Index ~  Daily_Usage_Hours +
+    Sleep_Duration_Hours +
+    Perceived_Stress_Score,
+  data = data
+)
+```
 
+For the LINE diagnostics below, the final model is the interaction model selected above. The diagnostics evaluate whether its residual assumptions are reasonable for these data.
 
 ### Checking Assumptions
 
@@ -292,10 +331,12 @@ In this dataset, the observed maximum is 98 and no students score exactly 100, s
 car::avPlots(final_mod)
 ```
 
-> Your response here.
 
-The reduced model satisfies linearity, since all its predictors follow a straight shape, even if they show spread.
+The final model satisfies linearity, since all its predictors follow a straight shape, even if they show spread.
 
+# Independence
+
+There's no indication that one students Sleep Quality, Perceived Stress and Sleep Duration would restrict or affect the state of these indicators in another student, since they bare not reported to belong to the same family or household.
 
 # Normality of errors
 
@@ -313,9 +354,8 @@ par(mfrow = c(1, 1))
 shapiro.test(resid(final_mod))
 ```
 
-> Your response here.
 
-The final model satisfies normality, since the histogram for residuals approximately follows a normal distribution. We do also observe deviations at both ends of the Normal Q-Q plot, but not strong enough to be concerning. Also the shapiro test, fails to conclude that the residuals are not normaly distributed with a p-value of 0.08.
+We observe slight deviations at both ends of the Normal Q-Q plot, but not strong enough to be concerning. The shapiro test, concludes that the residuals are not normaly distributed with a p-value of almost 0, but that is expected of it's sensibility to large datasets. According to what we observe in the plots, we conclude that the model aproximately satisfies normality.
 
 # Equal variance
 
@@ -339,7 +379,7 @@ lmtest::bptest(final_mod)
 
 ## Needs revision.
 
-Furthermore, the breughm-pagan test concludes that the variance is statistically significantly constant with a p-value of 0.009759 on alpha level 0.05. Nevertheless the plot of standardized residuals shows no funnel shape in variance and it shows equal variance along the line, with an abnormal small behaviour at the right end. Hence, we estimate that the model barely satisfies equal variance. CAP bound
+Furthermore, the breughm-pagan test concludes that the variance is statistically significantly constant with a p-value of 0.009759 on alpha level 0.05. Nevertheless the plot of standardized residuals shows no funnel shape in variance and it shows equal variance along the line, with an abnormal small behaviour at the right end caused by the bounded nature of the response variable, which is also not normaly distributed and discrete. We estimate that the model closely satisfies equal variance. 
 
 
 # Influential observations
@@ -408,17 +448,6 @@ We expect the average life expectation for a country with 0 log PPGDP from the "
 
 We expect average life expectancy to increase by 2.876902 years for every one-unit increase in per person GDP (log scale) on average, while holding Groupafrica and Groupoecd constant/ remaining in the same group.
 
-#### Analyzing what the model tells us.
-
-
-For equal per person GDP (log scale), how does life expectancy change for countries that are members of the OECD compared with countries on the African continent? Show how you obtained this number, and briefly interpret it.
-
-```{r, fig.align='center'}
-# Adjusted difference in Mental Health Index: late-night use Yes minus No.
-late_night_difference <- coef(mental_health_lm)["Late_Night_UsageYes"]
-late_night_difference
-```
-
 > Your answer here.
 
 While holding PPGDP (log scale) constant, countries fron the African continent have a decrease of about 13.8241 years average life expectancy on average than countries that are members of the OECD.
@@ -427,37 +456,13 @@ While holding PPGDP (log scale) constant, countries fron the African continent h
 
 ```{r, fig.align='center'}
 # Coefficient intervals are in Mental Health Index points per predictor unit.
-confint(mental_health_lm, level = 0.95)
+confint(final_mod, level = 0.95)
 ```
 
 > Your answer here.
 
 While holding PPGDP (log scale) constant, we are 95% confident that average life expectancy from a country from the African continent is about 12.801967 to 11.786572 years lower than a country in the group "other" on average.
 
-#### Optional. Use a partial $F$-test to determine whether `Group` contributes to the model after accounting for `PPGDP`. Before using `anova()`, write the exact null and alternative hypotheses in terms of the relevant regression coefficients and state the numerator degrees of freedom. Then fit the reduced model, conduct the test, and state your conclusion in context.
-
-> Your hypotheses here.
-
-$$
-H_0:\beta_{\text{Africa}}=\beta_{\text{OECD}}=0
-\qquad \text{versus} \qquad
-H_A:\text{at least one coefficient is not 0}.
-$$
-`Groups` adds 1 indicator coefficient, hence the numerator degrees of freedom is 1.
-
-
-```{r, fig.align='center'}
-# H0: beta_late_night = 0; HA: beta_late_night != 0 (numerator df = 1).
-mental_health_no_late_night <- update(
-  mental_health_lm, . ~ . - Late_Night_Usage
-)
-anova(mental_health_no_late_night, mental_health_lm)
-```
-
-> Your conclusion here.
-
-There is strong evidence that Groups contributes to explaining
-average life expectancy after accounting for PPGDP (log scale), since the p_value is approximately 0.
 
 ####  Create a 95% prediction interval for the life expectancy of a new country in the OECD with a per person GDP (log scale) of 9.5. Print the result and briefly interpret the interval. Use `predict()`.
 
@@ -481,44 +486,6 @@ predict(mental_health_lm, newdata = new_student,
 
 We are 95% confident that for a country member of the OECD with 9.5 PPGDP (log scale) we can expect it's average life expectancy to be between 77.65424 to 81.98233.
 
-
-#### Fitting multiple linear regression model: With interaction.
-```{r, fig.align='center'}
-# Retain both main effects and all other predictors when adding the interaction.
-mental_health_lm_int <- update(
-  mental_health_lm, . ~ . + Daily_Usage_Hours:Late_Night_Usage
-)
-summary(mental_health_lm_int)
-```
-
-
-> Your answer here.
-
-There are 6 regression coefficients in the model.
-
-#### 14. Write out the fitted model using the coefficient estimates from Question 13. Include `PPGDP`, `Group`, and the interaction between them. Remember to write out the indicator variables for `Group`, using **"other" as the baseline category**. Use descriptive variable names and proper subscripts.
-
-
-$\widehat{{LifeExp}} = 50.424031 + 2.938818*PPGDP + 11.292014*Group_{oecd} - 11.895112*Group_{africa} - 0.952676*PPGDP\times Group_{oecd} - 0.041281*PPGDP \times Group_{africa}$
-
-#### 15. Are the interactions statitically significant?
-
-> Your hypotheses here.
-
-$H_0:\beta_{\text{DailyUse}\times\text{LateNight}}=\beta_{\text{SleepDuration}\times\text{LateNight}}=\beta_{\text{PerceivedStress}\times\text{LateNight}}=0 \qquad \text{versus} \qquad H_A:\text{at least one interaction coefficient is not 0}.$
-
-
-
-```{r, fig.align='center'}
-# H0: beta_daily_hours:late_night = 0 (numerator df = 1).
-anova(mental_health_lm, mental_health_lm_int)
-```
-
-> Your conclusion here.
-
-
-There is evidence that the interaction between 'PPGDP' (log scale) and 'Groups' contributes to explaining average life expectancy after accounting for 'PPGDP' (log scale) and 'Group', since the p_value is less than 0.05.
-
 #### Visualizing the Model
 
 ```{r, fig.align='center'}
@@ -537,7 +504,7 @@ prediction_grid <- expand_grid(
     Perceived_Stress_Score = median(data$Perceived_Stress_Score),
     Academic_Performance_GPA = median(data$Academic_Performance_GPA)
   )
-prediction_grid$fitted <- predict(mental_health_lm_int, newdata = prediction_grid)
+prediction_grid$fitted <- predict(final_mod, newdata = prediction_grid)
 
 ggplot(data, aes(Daily_Usage_Hours, Mental_Health_Index,
                  color = Late_Night_Usage)) +
@@ -555,64 +522,15 @@ ggplot(data, aes(Daily_Usage_Hours, Mental_Health_Index,
 > Your answer here.
 An additive model without interaction between variables would show 3 parallel lines, since the average Life Expectancy all the groups should grow at the same rate according to PPGDP if there is no interaction between PPGDP and Groups. Nevertheless, the plot shows that the 'oecd' group doesn't grow at the same rate than the 'other' or 'africa' group since it's slope it's not parallel to them.
 
-#### Interpretting coefficients with interaction
-```{r, fig.align='center'}
-interaction_coefs <- coef(mental_health_lm_int)
-no_late_night_slope <- unname(interaction_coefs["Daily_Usage_Hours"])
-yes_late_night_slope <- no_late_night_slope +
-  unname(interaction_coefs["Daily_Usage_Hours:Late_Night_UsageYes"])
-
-# Change in predicted Mental Health Index per additional daily hour,
-# holding the other model predictors constant.
-tibble(
-  late_night_use = c("No", "Yes"),
-  daily_hours_slope = c(no_late_night_slope, yes_late_night_slope)
-)
-```
-
-> Your answer here.
-
-a. For a country in the group 'other', we expect it's average life expectancy to increase by 2.938818 years on average for a one unit increase in PPGDP (log scale). 
-
-b. For a country in the group 'oecd', we expect it's average life expectancy to increase by 1.986141 years on average for a one unit increase in PPGDP (log scale). 
-
-> Your answer here.
-
-We expect the effect of a one unit increase on PPGDP (log scale) on average life expectancy for countries that are part of the OECD to be -0.952676 years lower than for countries in the 'other' group on average.
-
-#### Optional. Test whether the effect of `PPGDP` on `LifeExp` differs between OECD countries and African countries. First, display and state the coefficient ordering from the interaction model. Then write the contrast vector for OECD slope minus Africa slope. Finally, use `glht()` from the `multcomp` package to conduct the test, report the p-value, and state your conclusion.
-
-```{r, fig.align='center'}
-# Compare the daily-hours slope for Yes versus No late-night use.
-coef_order <- names(coef(mental_health_lm_int))
-coef_order
-
-slope_contrast <- matrix(
-  0, nrow = 1, ncol = length(coef_order),
-  dimnames = list("Daily-hours slope: Yes minus No", coef_order)
-)
-slope_contrast[1, "Daily_Usage_Hours:Late_Night_UsageYes"] <- 1
-slope_contrast
-
-slope_test <- glht(mental_health_lm_int, linfct = slope_contrast)
-summary(slope_test)
-confint(slope_test)
-```
-
-> Your answer here.
-
-The p-value if the test is 0.0122.
-
-There is evidence that the effect of 'PPGDP' on average Life Expectancy differs between OECD countries and African countries, since the p_value for the test of their difference is less than 0.05.
 
 #### 20. Example predictions
 
 ```{r, fig.align='center'}
 # Adjusted difference for Yes versus No at 9 hours of daily social media use.
 hours <- 9
-late_night_effect <- interaction_coefs["Late_Night_UsageYes"] +
-  hours * interaction_coefs["Daily_Usage_Hours:Late_Night_UsageYes"]
-unname(late_night_effect)
+#late_night_effect <- interaction_coefs["Late_Night_UsageYes"] +
+#  hours * interaction_coefs["Daily_Usage_Hours:Late_Night_UsageYes"]
+#unname(late_night_effect)
 
 example_students <- bind_rows(new_student, new_student) |>
   mutate(
