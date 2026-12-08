@@ -16,7 +16,12 @@ How do social media, sleep, and academic performance affect mental health in tee
 
 We plan on using the model that we make to make an app where we can input information associated with the predictors used in the model to predict mental health effects.
 
-$\hat{y}=-0.00159(\text{Age}) - 2.32850(\text{Daily_Usage_Hours}) - 0.08964(\text{Weekend_Extra_Hours}) + 3.13349(\text{Sleep_Duration_Hours}) - 0.15275(\text{Sleep_Quality_Score}) - 0.05019(\text{Late_Night_UsageTRUE}) - 0.41275(\text{Perceived_Stress_Score}) + 0.34146(\text{Academic_Performance*GPA})$
+$$\widehat{\text{Mental Health Index}}
+=
+77.2626
+-2.3333(\text{Daily Usage Hours})
++3.0753(\text{Sleep Duration Hours})
+-0.4176(\text{Perceived Stress Score})$$
 
 ## Substantive prompts
 
@@ -24,7 +29,7 @@ Paste the exact prompts that shaped the extension. Include the customized extens
 
 > Could you make me a python app that would take this information from someone and be able to predict the mental health effect?
 
-$\hat{y}=-0.00159(\text{Age}) - 2.32850(\text{Daily_Usage_Hours}) - 0.08964(\text{Weekend_Extra_Hours}) + 3.13349(\text{Sleep_Duration_Hours}) - 0.15275(\text{Sleep_Quality_Score}) - 0.05019(\text{Late_Night_UsageTRUE}) - 0.41275(\text{Perceived_Stress_Score}) + 0.34146(\text{Academic_Performance*GPA})$
+> There is this app that my professor made, could you implement what we wanted to do with the python script but do it in this format instead?
 
 
 ## My decisions
