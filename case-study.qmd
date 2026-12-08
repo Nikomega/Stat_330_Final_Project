@@ -2,8 +2,6 @@
 title: "Prediction of Mental Health Scores in Students Based on Significant Predictors"
 subtitle: "A Statistical Analysis of Factors Influencing Mental Health"
 author: "Nikita Gallegos and Gavin Dribnak"
-format: pdf
-
 ---
 
 ```{r setup, include=FALSE}
