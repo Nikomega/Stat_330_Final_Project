@@ -2,25 +2,8 @@
 title: "Prediction of Mental Health Score Based on Significant Predictors"
 subtitle: ""
 author: "Nikita Gallegos and Gavin Dribnak"
-project:
-  type: website
-  output-dir: docs # Recommended if hosting on GitHub Pages
+format: pdf
 
-website:
-  title: "My Project Site"
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - href: about.qmd
-        text: About
-      - href: app.qmd
-        text: Shiny App
-
-format:
-  html:
-    theme: cosmo
-    toc: true
 ---
 
 ```{r setup, include=FALSE}

@@ -35,11 +35,11 @@ Paste the exact prompts that shaped the extension. Include the customized extens
 ## My decisions
 
 - **Accepted:**
-
+We kept most of the code
 - **Changed:** 
-
+I had it add a histogram as well as a mental health meter
 - **Rejected or corrected:** 
-
+There was some naming conventions that I changed so it make a little more sense to a user.
 
 **Connection to the final case study:** This allows us to use the prediction model to essentially predict how much these significant factors will affect mental health. It helps to make the results easily understandable, as well as visualize the effect.
 
