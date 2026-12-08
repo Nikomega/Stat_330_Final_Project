@@ -1,7 +1,7 @@
 ---
-title: ""
+title: "Prediction of Mental Health Score Based on Significant Predictors"
 subtitle: ""
-author: ""
+author: "Nikita Gallegos and Gavin Dribnak"
 format:
   html:
     embed-resources: true
@@ -241,7 +241,7 @@ round(coef(reduced_mental_health_lm_int), 6)
 
 ```{r, fig.align='center'}
 # Compare the daily-hours slope for Yes versus No late-night use.
-coef_order <- names(coef(mental_health_lm_int))
+coef_order <- names(coef(reduced_mental_health_lm_int))
 coef_order
 
 slope_contrast <- matrix(
@@ -251,16 +251,13 @@ slope_contrast <- matrix(
 slope_contrast[1, "Daily_Usage_Hours:Late_Night_UsageYes"] <- 1
 slope_contrast
 
-slope_test <- glht(mental_health_lm_int, linfct = slope_contrast)
+slope_test <- glht(reduced_mental_health_lm_int, linfct = slope_contrast)
 summary(slope_test)
 confint(slope_test)
 ```
 
 > Your answer here.
 
-The p-value if the test is 0.0122.
-
-There is evidence that the effect of 'PPGDP' on average Life Expectancy differs between OECD countries and African countries, since the p_value for the test of their difference is less than 0.05.
 
 #### Does the interaction model statistically predict better than the no interaction model?
 
@@ -440,17 +437,13 @@ c(max_vif = max(vifs), mean_vif = mean(vifs))
 
 > Your answer here.
 
-We expect the average life expectation for a country with 0 log PPGDP from the "Other" country group to be 50.957886 years on average.
-
 7. Interpret the coefficient for `PPGDP`. You do not need to un-transform anything or interpret this in the percentage-change framework. You can write something like "for every one-unit increase in per person GDP (log scale)" in your response.
 
 > Your answer here.
 
-We expect average life expectancy to increase by 2.876902 years for every one-unit increase in per person GDP (log scale) on average, while holding Groupafrica and Groupoecd constant/ remaining in the same group.
 
 > Your answer here.
 
-While holding PPGDP (log scale) constant, countries fron the African continent have a decrease of about 13.8241 years average life expectancy on average than countries that are members of the OECD.
 
 #### Margin of Error: conf and pred intervals
 
@@ -460,8 +453,6 @@ confint(final_mod, level = 0.95)
 ```
 
 > Your answer here.
-
-While holding PPGDP (log scale) constant, we are 95% confident that average life expectancy from a country from the African continent is about 12.801967 to 11.786572 years lower than a country in the group "other" on average.
 
 
 ####  Create a 95% prediction interval for the life expectancy of a new country in the OECD with a per person GDP (log scale) of 9.5. Print the result and briefly interpret the interval. Use `predict()`.
@@ -478,13 +469,12 @@ new_student <- data |>
   )
 
 new_student
-predict(mental_health_lm, newdata = new_student,
+predict(reduced_mental_health_lm, newdata = new_student,
         interval = "prediction", level = 0.95)
 ```
 
 > Your answer here.
 
-We are 95% confident that for a country member of the OECD with 9.5 PPGDP (log scale) we can expect it's average life expectancy to be between 77.65424 to 81.98233.
 
 #### Visualizing the Model
 
@@ -520,8 +510,6 @@ ggplot(data, aes(Daily_Usage_Hours, Mental_Health_Index,
 ```
 
 > Your answer here.
-An additive model without interaction between variables would show 3 parallel lines, since the average Life Expectancy all the groups should grow at the same rate according to PPGDP if there is no interaction between PPGDP and Groups. Nevertheless, the plot shows that the 'oecd' group doesn't grow at the same rate than the 'other' or 'africa' group since it's slope it's not parallel to them.
-
 
 #### 20. Example predictions
 
@@ -539,25 +527,16 @@ example_students <- bind_rows(new_student, new_student) |>
   )
 bind_cols(
   example_students,
-  as_tibble(predict(mental_health_lm_int, newdata = example_students,
+  as_tibble(predict(reduced_mental_health_lm_int, newdata = example_students,
                     interval = "prediction", level = 0.95))
 )
 ```
 
 > Your answer here.
 
-The estimated effect on average life expectancy of belonging to the OECD group when PPGDP equals 9 (log scale) is about 2.717927 years higher than belonging to the 'other' group.
 
 #### 21. Brief summary.
 
 > Your answer here.
-
-The dataset contains information about different countries. It tells us about the per person GDP (in log scale) and the group the country is from. the contries are grouped by OECD, African and 'others.'
-The analysis on this dataset was performed to understand the relationship between per person GDP and country group in average life expectancy in different countries. 
-Specifically we wanted to know if PPGDP or country group had any significant effect on average life expectancy, and whether the effect of PPGDP on life expectancy changed based on the group a country is from, and viceversa. 
-
-We learned that both PPGDP and country group have a significant relationship with average life expectancy. We observed that PPGDP has a positive relationship with average life expectancy, of about 2.93882 years on average per one unit increase (in log scale). We also observed that a country being in the OECD is related to higher average life expectancy than countries in the 'other' group for about 11.29201 years on average, and that a country being from the african continent is related to lower average life expectancy than countries in the 'other' group for about 11.89511 years on average.
-
-Moreover, we also learned that the effect of PPGDP in average life expectancy is weaker for about 0.95268 years less ,on average, when the country is from the OECD compared to the 'other' group, but remains very similar, on average, between countries in the african continent and the 'other' group. 
 
 
