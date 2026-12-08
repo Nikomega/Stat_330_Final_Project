@@ -71,15 +71,9 @@ The baseline leaves some variation unexplained, and the proposal identifies seve
 
 ## A new direction with AI
 
-**Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
+To make the course-based regression easier to explore, we used Microsoft Copilot to help build a Shiny app that applies the final additive model to user-entered daily social media use, sleep duration, and perceived stress. The app displays a predicted Mental Health Index, places it against the dataset distribution, and shows a meter and predictor contribution chart. For its default inputs (5 hours of daily use, 7 hours of sleep, and a stress score of 15), the model predicts about **80.9**. This is an association-based prediction from the fitted model, not a clinical assessment or causal estimate.
 
-```{r}
-# Implement the verified extension or show its most useful result.
-```
-
-Our AI idea is using it to make an app where we can input the correct data into fields and have the app give us the predicted mental health index effect. We will be able to confirm that the AI is making a good app through confirming code, as well as making sure it can be easily used.
-
-Details are in the [AI-use record](ai-use.qmd).
+See the [Shiny app source on GitHub](https://github.com/Nikomega/Stat_330_Final_Project/blob/main/MentalHealthShinyApp.R), the full [case study](case-study.qmd), and the [AI-use and verification record](ai-use.qmd) for the model, prompts, decisions, and checks. The model was fit to the [Social Media Impact on Life dataset](https://www.kaggle.com/datasets/harishyadav0506/impact-of-social-media-on-life) by Harish Yadav; the project includes a local copy for reproducibility.
 
 ## Data
 
@@ -87,4 +81,4 @@ Details are in the [AI-use record](ai-use.qmd).
 
 ## AI disclosure and sources
 
-[AI-use record](ai-use.qmd)
+AI assistance was documented for Microsoft Copilot (November 27, 2026) and ChatGPT (December 8, 2026). The [AI-use record](ai-use.qmd) lists the prompts, group decisions, and verification notes. The project’s prediction app is available as [R source code](https://github.com/Nikomega/Stat_330_Final_Project/blob/main/MentalHealthShinyApp.R); it is not linked as a hosted app.
