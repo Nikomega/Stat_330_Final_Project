@@ -8,7 +8,7 @@ This page is a work log, not a second report. Short bullets are welcome. It is s
 
 ## Starting point
 
-**AI system and date:** Copilot
+**AI system and date:** Copilot, 11/27/2026
 
 **Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.**
 
@@ -45,24 +45,25 @@ There was some naming conventions that I changed so it make a little more sense 
 
 ## Independent verification
 
-1. **Check and result:** I ran the python script that it gave us 
-2. **Check and result:** Replace with a different check and what you learned.
-
-Link or cite verification sources where appropriate. A second AI response does not count as independent verification.
+1. **Check and result:** We ran the python script that it gave us, and it compiled correctly
+2. **Check and result:** We tried different input values, and received appropiate predictions.
 
 ## Remaining limitation
 
 **State one important uncertainty, failure mode, or limitation that remains.**
 
+The app and model predict Mental Health Index scores higuer than 100, which is the maximum value. 
+
+
 ## Other AI use, if any
 
 **Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.**
 
-**AI system and date:** Copilot
+Asked AI to "Inform us on the 3 most important weaknesses on our project, if any, according to rubric"
+
+**AI system and date:** ChatGPT, 12/08/2026
 
 ## Substantive prompts
-
-Paste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.
 
 > "Use my Homework 4 to generate a template for the Final Project, make sure there are sections for interaction analysis, don't do the analysis nor complete the code"
 
