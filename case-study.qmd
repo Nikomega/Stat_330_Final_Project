@@ -56,44 +56,35 @@ tibble(
   removed_rows = nrow(raw_data) - nrow(data)
 )
 head(data)
+str(data)
 ```
-
 
 ## Analyze Possible Interactions
 ```{r, fig.align='center'}
-# Explore whether the association with daily hours differs by late-night use.
-ggplot(data, aes(Daily_Usage_Hours, Mental_Health_Index,
-                 color = Late_Night_Usage)) +
-  geom_point(alpha = 0.35) +
-  geom_smooth(method = "lm", se = FALSE) +
-  labs(
-    x = "Daily Usage Hours(hours)",
-    y = "Mental Health Index (0–100)",
-    color = "Late-night use"
-  ) + 
-  theme_minimal()
 
-ggplot(data, aes(Perceived_Stress_Score, Mental_Health_Index,
-                 color = Late_Night_Usage)) +
-  geom_point(alpha = 0.35) +
-  geom_smooth(method = "lm", se = FALSE) +
-  labs(
-    x = "Perceived Stress Score",
-    y = "Mental Health Index (0–100)",
-    color = "Late-night use"
-  ) +
-  theme_minimal()
+explore_data <- data |>
+  select(Daily_Usage_Hours, Perceived_Stress_Score, Sleep_Duration_Hours,
+         Mental_Health_Index, Late_Night_Usage) |>
+  pivot_longer(
+    c(Daily_Usage_Hours, Perceived_Stress_Score, Sleep_Duration_Hours),
+    names_to = "predictor", values_to = "value"
+  ) |>
+  mutate(predictor = recode(
+    predictor,
+    Daily_Usage_Hours = "Daily social media use (hours)",
+    Perceived_Stress_Score = "Perceived stress score",
+    Sleep_Duration_Hours = "Sleep duration (hours)"
+  ))
 
-ggplot(data, aes(Sleep_Duration_Hours, Mental_Health_Index,
-                 color = Late_Night_Usage)) +
-  geom_point(alpha = 0.35) +
-  geom_smooth(method = "lm", se = FALSE) +
-  labs(
-    x = "Sleep Duration Hours (hours)",
-    y = "Mental Health Index (0–100)",
-    color = "Late-night use"
-  ) +
-  theme_minimal()
+ggplot(explore_data, aes(value, Mental_Health_Index,
+                         color = Late_Night_Usage)) +
+  geom_point(alpha = 0.22, size = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 0.7) +
+  facet_wrap(vars(predictor), scales = "free_x", ncol = 3) +
+  labs(x = NULL, y = "Mental Health Index (0–100)",
+       color = "Late-night use") +
+  theme_minimal(base_size = 9) +
+  theme(legend.position = "bottom")
 ```
 
 a. We observe that Daily Social Media use and Perceived Stress have a negative relationship with Mental Health Index, while Sleep Duration Hours has a positive relationship with Mental Health Index.
@@ -125,8 +116,6 @@ lasso_cv <- cv.glmnet(
   alpha = 1,
   nfolds = 10
 )
-plot(lasso_cv)
-
 c(lambda_min = lasso_cv$lambda.min, lambda_1se = lasso_cv$lambda.1se)
 
 lasso_coef <- as.matrix(coef(lasso_cv, s = "lambda.1se"))[-1, , drop = FALSE]
@@ -164,7 +153,7 @@ We will proceed to fit a model with Late Night Usage in order to more fully expl
 
 $$
 \begin{aligned}
-Y_i =\;& \beta_0 + \beta_1(\mathrm{DailyUse}_i) \\
+{\mathrm{MentalHealth}}_i =\;& \beta_0 + \beta_1(\mathrm{DailyUse}_i) \\
 &+ \beta_2(\mathrm{SleepDuration}_i) \\
 &+ \beta_3(\mathrm{PerceivedStress}_i)
 + \beta_4(\mathrm{LateNightYes}_i)
@@ -217,14 +206,14 @@ Let $\mathrm{LateNightUsage}_i=1$ when student $i$ reports late-night use and $0
 
 $$
 \begin{aligned}
-\widehat{\mathrm{MentalHealth}}_i =\;& \beta_0
+{\mathrm{MentalHealth}}_i =\;& \beta_0
 + \beta_1\mathrm{DailyUse}_i
 + \beta_2\mathrm{SleepDuration}_i
 + \beta_3\mathrm{PerceivedStress}_i
 + \beta_4 \mathrm{LateNightUsage}_i \\
 &+ \beta_5(\mathrm{DailyUse}_i:\mathrm{LateNightUsage}_i)
 + \beta_6(\mathrm{SleepDuration}_i:\mathrm{LateNightUsage}_i)
-+ \beta_7(\mathrm{PerceivedStress}_i:\mathrm{LateNightUsage}_i).
++ \beta_7(\mathrm{PerceivedStress}_i:\mathrm{LateNightUsage}_i) + \epsilon_i.
 \end{aligned}
 $$
 
@@ -297,17 +286,6 @@ ceiling_check <- data |>
 
 ceiling_check
 
-ggplot(data, aes(x = Mental_Health_Index)) +
-  geom_histogram(binwidth = 2, boundary = 0, color = "white") +
-  geom_vline(xintercept = 100, linetype = "dashed", color = "#9b3d2e") +
-  coord_cartesian(xlim = c(0, 100)) +
-  labs(
-    x = "Mental Health Index (0–100)",
-    y = "Number of students",
-    title = "Distribution of Mental Health Index scores",
-    subtitle = "Dashed line marks the upper limit"
-  ) +
-  theme_minimal()
 ```
 
 *In this dataset, the observed maximum is 98 and no students score exactly 100, so there is no direct pile-up at the upper limit. The index is still bounded, so check the residual and fitted-value plots for compression near the top of the scale; a linear model can also produce predictions outside 0–100. If boundary compression is substantial, consider a model designed for bounded outcomes and compare its fitted values and diagnostics with the linear model.*
@@ -315,13 +293,21 @@ ggplot(data, aes(x = Mental_Health_Index)) +
 Our final desicion was to not implement another model, since the boundary compression is not substantial.
 
 
-#### Linearity
+#### Diagnostic figure
+
+The panels below combine the residual and fitted-value checks, normal Q-Q plot, scale-location plot, and leverage plot into one figure.
 
 ```{r, fig.align='center'}
 
-car::avPlots(final_mod)
+par(mfrow = c(2, 2), mar = c(4, 4, 2, 1), cex = 0.8)
+plot(final_mod, which = c(1, 2, 3, 5))
+par(mfrow = c(1, 1))
+
+shapiro.test(resid(final_mod))
+lmtest::bptest(final_mod)
 ```
 
+#### Linearity
 
 We observe that the final model satisfies linearity, since all its predictors follow a straight shape, even if they show spread.
 
@@ -331,78 +317,19 @@ There's no indication that one students Sleep Quality, Perceived Stress and Slee
 
 #### Normality of errors
 
-```{r, fig.align='center'}
-par(mfrow = c(1, 2))
-hist(
-  resid(final_mod),
-  main = "Histogram of residuals",
-  xlab = "Residual (Mental Health Index points)"
-)
-qqnorm(resid(final_mod), main = "Normal Q-Q plot")
-qqline(resid(final_mod), col = "#2f5f8f")
-par(mfrow = c(1, 1))
-
-shapiro.test(resid(final_mod))
-```
-
-
-We observe slight deviations at both ends of the Normal Q-Q plot, but not strong enough to be concerning. The shapiro test, concludes that the residuals are not normaly distributed with a p-value of almost 0, but that is expected of it's sensibility to large datasets. According to what we observe in the plots, we conclude that the model aproximately satisfies normality.
+We observe slight deviations at both ends of the Normal Q-Q plot, but not strong enough to be concerning. The shapiro test, concludes that the residuals are not normaly distributed with a p-value of almost 0, but that is expected of it's sensibility to large datasets. According to what we observe in the plots, we conclude that the model aproximately satisfies normality. 
 
 #### Equal variance
 
-```{r, fig.align='center'}
-data |>
-  mutate(
-    fitted = fitted(final_mod),
-    std_resid = rstandard(final_mod)
-  ) |>
-  ggplot(aes(x = fitted, y = std_resid)) +
-  geom_point(alpha = 0.65) +
-  geom_smooth(se = FALSE, color = "#9b3d2e") +
-  labs(
-    x = "Fitted Mental Health Index",
-    y = "Standardized residual"
-  ) +
-  theme_minimal()
-
-lmtest::bptest(final_mod)
-```
-
-Furthermore, the breughm-pagan test concludes that the variance is statistically significantly not constant with a p-value of 0.009759 on alpha level 0.05. Nevertheless the plot of standardized residuals shows no funnel shape in variance and it shows equal variance along the line, with an abnormal small behaviour at the right end caused by the bounded nature of the response variable, which is also not normaly distributed and discrete. We estimate that the model closely satisfies equal variance. 
-
+Furthermore the breughm-pagan test concludes that the variance is statistically significantly not constant with a p-value of 0.009759 on alpha level 0.05. Nevertheless the plot of standardized residuals shows no funnel shape in variance and it shows equal variance along the line, with an abnormal small behaviour at the right end caused by the bounded nature of the response variable, which is also not normaly distributed and discrete. With the danger of the true standard errors slightly deviating from the ones estimated by the model at the right end, we estimate that the model closely satisfies equal variance. 
 
 #### Influential observations
-
-```{r, fig.align='center'}
-inf_students <- data |>
-  mutate(
-    analysis_row = row_number(),
-    leverage = hatvalues(final_mod),
-    std_resid = rstandard(final_mod),
-    cooks_d = cooks.distance(final_mod)
-  )
-
-inf_students |>
-  slice_max(leverage, n = 3, with_ties = FALSE) |>
-  select(analysis_row, leverage)
-
-inf_students |>
-  slice_max(abs(std_resid), n = 3, with_ties = FALSE) |>
-  select(analysis_row, std_resid)
-
-inf_students |>
-  slice_max(cooks_d, n = 3, with_ties = FALSE) |>
-  select(analysis_row, cooks_d)
-
-plot(final_mod, which = 5)
-```
 
 We observe no instance that practically significantly deviates from the other's nor holds significant magnitude in Cook's distance.
 
 ####  Diagnose multicollinearity
 
 ```{r}
-# The model matrix codes late-night use as a 0/1 indicator.
 predictor_correlations <- cor(model.matrix(final_mod)[, -1])
 predictor_correlations |>
   as.data.frame() |>
@@ -447,7 +374,7 @@ confint(final_mod, level = 0.95)
 ####  95% Prediction interval
 
 ```{r, fig.align='center'}
-# Example student with 6 daily hours and late-night use; other predictors
+# Example student with 6 daily hours; other predictors
 # are held at their sample medians, keeping the profile within observed ranges.
 new_student <- data |>
   summarise(across(where(is.numeric), median)) |>
@@ -458,39 +385,11 @@ new_student <- data |>
   )
 
 new_student
-predict(reduced_mental_health_lm, newdata = new_student,
+predict(final_mod, newdata = new_student,
         interval = "prediction", level = 0.95)
 ```
 
-For a student with the specified social media usage, sleep duration, and perceived stress levels, the model predicts a Mental Health Index of 78.4. The 95% prediction interval ranges from 65.2 to 91.6, meaning that a future student's actual Mental Health Index is expected to fall within this range 95% of the time. The relatively wide interval reflects natural variation among individuals that cannot be fully explained by the predictors included in the model.
-
-
-### Visualizing the Model
-
-```{r, fig.align='center'}
-# Plot adjusted predictions with the other predictors at their sample medians.
-prediction_grid <- expand_grid(
-  Daily_Usage_Hours = seq(min(data$Daily_Usage_Hours),
-                          max(data$Daily_Usage_Hours), length.out = 100),
-) |>
-  mutate(
-    Sleep_Duration_Hours = median(data$Sleep_Duration_Hours),
-    Perceived_Stress_Score = median(data$Perceived_Stress_Score)
-  )
-prediction_grid$fitted <- predict(final_mod, newdata = prediction_grid)
-
-ggplot(data, aes(Daily_Usage_Hours, Mental_Health_Index)) +
-  geom_point(alpha = 0.2) +
-  geom_line(data = prediction_grid, aes(y = fitted), linewidth = 1.2) +
-  labs(
-    x = "Daily social media use (hours)",
-    y = "Mental Health Index (0–100)",
-    subtitle = "Adjusted lines hold the other predictors at their sample medians"
-  ) +
-  theme_minimal()
-```
-
->
+For a student with the specified social media usage, sleep duration, and perceived stress levels, the model predicts a Mental Health Index of 78.72. The 95% prediction interval ranges from 67.41 to 90.02, meaning that a future student's actual Mental Health Index is expected to fall within this range 95% of the time, if they have median sleep duration and perceived stress, and use social media 6 hours a day. The relatively wide interval reflects natural variation among individuals that cannot be fully explained by the predictors included in the model.
 
 ### Model Statistics and Performance
 
@@ -505,6 +404,6 @@ ggplot(data, aes(Daily_Usage_Hours, Mental_Health_Index)) +
 
 This case study examined how social media usage, sleep duration, and perceived stress relate to mental health. Using regression modeling and variable selection techniques, we found that daily social media use, sleep duration, and stress levels were the strongest predictors of Mental Health Index scores. The final model showed that increased social media usage and higher stress levels were associated with lower mental health scores, while longer sleep duration was associated with higher scores.
 
-From a practical perspective, the results suggest that lifestyle factors play an important role in overall mental well-being. Among the variables studied, sleep had the strongest positive association with mental health, while social media use and stress had negative associations. Although the model cannot capture every factor that influences mental health, it provides meaningful insight into trends within the dataset and allows for reasonable predictions of Mental Health Index scores.
+From a practical perspective, the results suggest that lifestyle factors have an important relationship with overall mental well-being. Among the variables studied, sleep had the strongest positive association with mental health, while social media use and stress had negative associations. Although the model cannot capture every factor that influences mental health, it provides meaningful insight into trends within the dataset and allows for reasonable predictions of Mental Health Index scores.
 
-Overall, this analysis demonstrates how statistical modeling can be used to identify important relationships in real-world data and translate those findings into actionable information. The results highlight the potential benefits of maintaining healthy sleep habits, managing stress, and being mindful of social media usage as factors that may contribute to improved mental well-being.
+Overall, this analysis demonstrates how statistical modeling can be used to identify important relationships in real-world data and translate those findings into actionable information. The results highlight the potential benefits of maintaining healthy sleep habits, managing stress, and being mindful of social media usage as factors that are related to better mental well-being.
