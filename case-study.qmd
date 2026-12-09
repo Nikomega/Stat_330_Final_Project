@@ -252,7 +252,7 @@ anova(reduced_mental_health_lm, reduced_mental_health_lm_int)
 
 Through our F-test, we conclude that the interaction coefficients are not statistically significant for explaining Mental Health Index, with a p_value of 0.05393 > 0.05.
 
-In accordance with our results, we conclude that the interaction model is not appropiate and that a model without Late_Night_Usage as a predictor should be fitted, as the LASSO regularization initialy suggested.
+In accordance with our results, we conclude that the added complexity of the interaction model is not more appropiate than the additive model and that a model without Late_Night_Usage as a predictor should be fitted, as the LASSO regularization initialy suggested.
 
 ## Final Model:
 
@@ -363,7 +363,7 @@ The coefficient for Perceived Stress Score, -0.4176, indicates that for each one
 The intercept, 77.2626, represents the predicted Mental Health Index when Daily Usage Hours, Sleep Duration Hours, and Perceived Stress Score are all equal to zero. While this value is not practically meaningful because a person who does not sleep and has no perceived stress is an unrealistic condition, it serves as the baseline from which the effects of the predictors are measured.
 
 
-### Margin of Error: conf and pred intervals
+### Margin of Error: Confidence and Prediction Intervals
 
 ```{r, fig.align='center'}
 # Coefficient intervals are in Mental Health Index points per predictor unit.
