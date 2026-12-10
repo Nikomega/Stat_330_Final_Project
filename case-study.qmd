@@ -420,7 +420,7 @@ tibble(
 ```
 
 
-## Brief summary.
+## Brief summary
 
 This case study examined how social media usage, sleep duration, and perceived stress relate to mental health. Using regression modeling and variable selection techniques, we found that daily social media use, sleep duration, and stress levels were the strongest predictors of Mental Health Index scores. The final model showed that increased social media usage and higher stress levels were associated with lower mental health scores, while longer sleep duration was associated with higher scores.
 
