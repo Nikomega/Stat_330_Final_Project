@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Gavin Dribnak and Nikita Gallegos">
-<meta name="dcterms.date" content="2026-12-08">
+<meta name="dcterms.date" content="2026-12-10">
 
 <title>Predicting Mental Health in young adults in teenagers according to social media and sleep habits. – STAT 330 Portfolio</title>
 <style>
@@ -2771,43 +2771,11 @@ font-size: 0.88rem;
 </style>
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">STAT 330 Portfolio</span>
-    </a>
-  </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">Index</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./case-study.html"> 
-<span class="menu-text">Case Study</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./ai-use.html"> 
-<span class="menu-text">AI Use</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
-</div>
-      </div> <!-- /container-fluid -->
-    </nav>
-</header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
@@ -2848,7 +2816,7 @@ font-size: 0.88rem;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 8, 2026</p>
+      <p class="date">December 10, 2026</p>
     </div>
   </div>
   
@@ -2949,7 +2917,7 @@ F-statistic:  2173 on 8 and 4360 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 <section id="where-the-analysis-could-go" class="level2">
 <h2 class="anchored" data-anchor-id="where-the-analysis-could-go">Where the analysis could go</h2>
-<p>The proposal outlines two next steps. First, use cross-validation to compare the full model with a reduced model chosen by best-subsets BIC and a model chosen by stepwise BIC. Compare their predictive performance using RMSE and <span class="math inline">\(R^2\)</span>, to assess how well they may predict outcomes in new data.</p>
+<p>The proposal outlines two next steps. First, explore interactions within the model with Late_Night_usage and use and F-test to compare an additive model with an interaction model to decide whether using interactions would make the model more appropiate for predicting Mental Health Index.</p>
 <p>Second, apply LASSO regression to select and shrink predictors. The proposal notes that several predictors have large p-values in the baseline model and suggests examining whether a smaller set—potentially including sleep duration, daily device use, and late-night use—can make the model easier to interpret while maintaining predictive performance. These are proposed analyses; their results are not yet included here.</p>
 </section>
 <section id="what-this-means-so-far" class="level2">
@@ -3453,19 +3421,6 @@ F-statistic:  2173 on 8 and 4360 DF,  p-value: &lt; 2.2e-16</code></pre>
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-       
-    </div>   
-    <div class="nav-footer-center">
-<p>STAT 330 portfolio project</p>
-</div>
-    <div class="nav-footer-right">
-       
-    </div>
-  </div>
-</footer>
 
 
 

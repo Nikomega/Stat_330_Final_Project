@@ -365,6 +365,8 @@ The intercept, 77.2626, represents the predicted Mental Health Index when Daily 
 
 ### Margin of Error: Confidence and Prediction Intervals
 
+#### Coefficients Confidence Intervals
+
 ```{r, fig.align='center'}
 # Coefficient intervals are in Mental Health Index points per predictor unit.
 confint(final_mod, level = 0.95)
@@ -398,6 +400,7 @@ For a student with the specified social media usage, sleep duration, and perceiv
 
 # In-sample summary statistics (R-squared, Adjusted R-squared, RSE, F-stat)
 mod_sum <- summary(final_mod)
+mod_sum
 
 # Out-of-sample evaluation using the held-out 20% test set
 # (Refit on train_data so test_data remains strictly out-of-sample)
@@ -419,6 +422,7 @@ tibble(
 
 ```
 
+From our adjusted R squared we observe that our model explains about 80 percent of the variance in the data. We also observe that the models predictions are around 4 to 6 points away from the actual score of Mental Health Index on average.
 
 ## Brief summary
 

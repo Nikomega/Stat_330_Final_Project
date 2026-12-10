@@ -2,7 +2,6 @@ project:
   type: website
   output-dir: docs
   render:
-    - index.qmd
     - case-study.qmd
     - ai-use.qmd
   resources:
@@ -16,8 +15,6 @@ website:
     foreground: light
     collapse: true
     left:
-      - text: "Index"
-        href: index.qmd
       - text: "Case Study"
         href: case-study.qmd
       - text: "AI Use"

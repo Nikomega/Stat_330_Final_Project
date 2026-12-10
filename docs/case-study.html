@@ -2787,10 +2787,6 @@ font-size: 0.88rem;
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Index</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link active" href="./case-study.html" aria-current="page"> 
 <span class="menu-text">Case Study</span></a>
   </li>  
@@ -2831,10 +2827,10 @@ font-size: 0.88rem;
   <ul class="collapse">
   <li><a href="#checking-assumptions" id="toc-checking-assumptions" class="nav-link" data-scroll-target="#checking-assumptions">Checking Assumptions</a></li>
   <li><a href="#interpret-coefficients" id="toc-interpret-coefficients" class="nav-link" data-scroll-target="#interpret-coefficients">Interpret coefficients</a></li>
-  <li><a href="#margin-of-error-conf-and-pred-intervals" id="toc-margin-of-error-conf-and-pred-intervals" class="nav-link" data-scroll-target="#margin-of-error-conf-and-pred-intervals">Margin of Error: conf and pred intervals</a></li>
+  <li><a href="#margin-of-error-confidence-and-prediction-intervals" id="toc-margin-of-error-confidence-and-prediction-intervals" class="nav-link" data-scroll-target="#margin-of-error-confidence-and-prediction-intervals">Margin of Error: Confidence and Prediction Intervals</a></li>
   <li><a href="#model-statistics-and-performance" id="toc-model-statistics-and-performance" class="nav-link" data-scroll-target="#model-statistics-and-performance">Model Statistics and Performance</a></li>
   </ul></li>
-  <li><a href="#brief-summary." id="toc-brief-summary." class="nav-link" data-scroll-target="#brief-summary.">Brief summary.</a></li>
+  <li><a href="#brief-summary" id="toc-brief-summary" class="nav-link" data-scroll-target="#brief-summary">Brief summary</a></li>
   </ul>
 </nav>
     </div>
@@ -3472,7 +3468,7 @@ BP = 16.449, df = 3, p-value = 0.0009171</code></pre>
 </div>
 </div>
 <blockquote class="blockquote">
-
+<p>All VIF values are close to 1, well below standard concern thresholds of 5 or 10, indicating no concerning multicollinearity among the three predictors</p>
 </blockquote>
 </section>
 </section>
@@ -3483,8 +3479,10 @@ BP = 16.449, df = 3, p-value = 0.0009171</code></pre>
 <p>The coefficient for Perceived Stress Score, -0.4176, indicates that for each one-unit increase in stress score, the predicted Mental Health Index decreases by about 0.42 points, assuming all other variables remain constant. This negative relationship suggests that higher levels of perceived stress are associated with poorer mental health outcomes.</p>
 <p>The intercept, 77.2626, represents the predicted Mental Health Index when Daily Usage Hours, Sleep Duration Hours, and Perceived Stress Score are all equal to zero. While this value is not practically meaningful because a person who does not sleep and has no perceived stress is an unrealistic condition, it serves as the baseline from which the effects of the predictors are measured.</p>
 </section>
-<section id="margin-of-error-conf-and-pred-intervals" class="level3">
-<h3 class="anchored" data-anchor-id="margin-of-error-conf-and-pred-intervals">Margin of Error: conf and pred intervals</h3>
+<section id="margin-of-error-confidence-and-prediction-intervals" class="level3">
+<h3 class="anchored" data-anchor-id="margin-of-error-confidence-and-prediction-intervals">Margin of Error: Confidence and Prediction Intervals</h3>
+<section id="coefficients-confidence-intervals" class="level4">
+<h4 class="anchored" data-anchor-id="coefficients-confidence-intervals">Coefficients Confidence Intervals</h4>
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3499,6 +3497,7 @@ Sleep_Duration_Hours    2.8623823  3.2901551
 Perceived_Stress_Score -0.4559112 -0.3794979</code></pre>
 </div>
 </div>
+</section>
 <section id="prediction-interval" class="level4">
 <h4 class="anchored" data-anchor-id="prediction-interval">95% Prediction interval</h4>
 <div class="cell" data-layout-align="center">
@@ -3539,10 +3538,68 @@ Perceived_Stress_Score -0.4559112 -0.3794979</code></pre>
 </section>
 <section id="model-statistics-and-performance" class="level3">
 <h3 class="anchored" data-anchor-id="model-statistics-and-performance">Model Statistics and Performance</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In-sample summary statistics (R-squared, Adjusted R-squared, RSE, F-stat)</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>mod_sum <span class="ot">&lt;-</span> <span class="fu">summary</span>(final_mod)</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>mod_sum</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = Mental_Health_Index ~ Daily_Usage_Hours + Sleep_Duration_Hours + 
+    Perceived_Stress_Score, data = data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-20.5909  -3.7054   0.1372   4.0348  19.5205 
+
+Coefficients:
+                       Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)            77.24364    0.95542   80.85   &lt;2e-16 ***
+Daily_Usage_Hours      -2.33543    0.05680  -41.12   &lt;2e-16 ***
+Sleep_Duration_Hours    3.07627    0.10910   28.20   &lt;2e-16 ***
+Perceived_Stress_Score -0.41770    0.01949  -21.43   &lt;2e-16 ***
+---
+Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+
+Residual standard error: 5.768 on 4365 degrees of freedom
+Multiple R-squared:  0.7994,    Adjusted R-squared:  0.7992 
+F-statistic:  5797 on 3 and 4365 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Out-of-sample evaluation using the held-out 20% test set</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (Refit on train_data so test_data remains strictly out-of-sample)</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>final_mod_train <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>  Mental_Health_Index <span class="sc">~</span> Daily_Usage_Hours <span class="sc">+</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>    Sleep_Duration_Hours <span class="sc">+</span></span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>    Perceived_Stress_Score,</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> train_data</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>test_pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(final_mod_train, <span class="at">newdata =</span> test_data)</span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">R_squared =</span> mod_sum<span class="sc">$</span>r.squared,</span>
+<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Adj_R_squared =</span> mod_sum<span class="sc">$</span>adj.r.squared,</span>
+<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">Residual_SE =</span> mod_sum<span class="sc">$</span>sigma,</span>
+<span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">Test_RMSE =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((test_data<span class="sc">$</span>Mental_Health_Index <span class="sc">-</span> test_pred)<span class="sc">^</span><span class="dv">2</span>)),</span>
+<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Test_MAE =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(test_data<span class="sc">$</span>Mental_Health_Index <span class="sc">-</span> test_pred))</span>
+<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 5
+  R_squared Adj_R_squared Residual_SE Test_RMSE Test_MAE
+      &lt;dbl&gt;         &lt;dbl&gt;       &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1     0.799         0.799        5.77      5.87     4.72</code></pre>
+</div>
+</div>
+<p>From our adjusted R squared we observe that our model explains about 80 percent of the variance in the data. We also observe that the models predictions are around 4 to 6 points away from the actual score of Mental Health Index on average.</p>
 </section>
 </section>
-<section id="brief-summary." class="level2">
-<h2 class="anchored" data-anchor-id="brief-summary.">Brief summary.</h2>
+<section id="brief-summary" class="level2">
+<h2 class="anchored" data-anchor-id="brief-summary">Brief summary</h2>
 <p>This case study examined how social media usage, sleep duration, and perceived stress relate to mental health. Using regression modeling and variable selection techniques, we found that daily social media use, sleep duration, and stress levels were the strongest predictors of Mental Health Index scores. The final model showed that increased social media usage and higher stress levels were associated with lower mental health scores, while longer sleep duration was associated with higher scores.</p>
 <p>From a practical perspective, the results suggest that lifestyle factors have an important relationship with overall mental well-being. Among the variables studied, sleep had the strongest positive association with mental health, while social media use and stress had negative associations. Although the model cannot capture every factor that influences mental health, it provides meaningful insight into trends within the dataset and allows for reasonable predictions of Mental Health Index scores.</p>
 <p>Overall, this analysis demonstrates how statistical modeling can be used to identify important relationships in real-world data and translate those findings into actionable information. The results highlight the potential benefits of maintaining healthy sleep habits, managing stress, and being mindful of social media usage as factors that are related to better mental well-being.</p>

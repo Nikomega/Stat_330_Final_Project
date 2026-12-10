@@ -59,7 +59,7 @@ student_data |>
 
 ## Where the analysis could go
 
-The proposal outlines two next steps. First, use cross-validation to compare the full model with a reduced model chosen by best-subsets BIC and a model chosen by stepwise BIC. Compare their predictive performance using RMSE and $R^2$, to assess how well they may predict outcomes in new data.
+The proposal outlines two next steps. First, explore interactions within the model with Late_Night_usage and use and F-test to compare an additive model with an interaction model to decide whether using interactions would make the model more appropiate for predicting Mental Health Index.
 
 Second, apply LASSO regression to select and shrink predictors. The proposal notes that several predictors have large p-values in the baseline model and suggests examining whether a smaller set—potentially including sleep duration, daily device use, and late-night use—can make the model easier to interpret while maintaining predictive performance. These are proposed analyses; their results are not yet included here.
 
