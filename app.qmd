@@ -1,0 +1,68 @@
+---
+title: "Mental Health Index Predictor"
+subtitle: "Explore how the model responds to different inputs"
+---
+
+This interactive page brings the project’s Shiny predictor to the static website. Set daily social media use, sleep duration, and perceived stress to see the model’s predicted Mental Health Index. This is a model-based estimate for exploration, not a clinical assessment or causal estimate.
+
+::: {#predictor .card}
+<div class="row g-4">
+<div class="col-lg-4">
+<label for="daily_usage" class="form-label">Daily social media use: <output id="daily_out">5.0</output> hours</label>
+<input id="daily_usage" class="form-range" type="range" min="0" max="12" step="0.1" value="5">
+<label for="sleep_duration" class="form-label mt-3">Sleep duration: <output id="sleep_out">7.0</output> hours</label>
+<input id="sleep_duration" class="form-range" type="range" min="3" max="12" step="0.1" value="7">
+<label for="stress" class="form-label mt-3">Perceived stress score: <output id="stress_out">15</output></label>
+<input id="stress" class="form-range" type="range" min="0" max="40" step="1" value="15">
+</div>
+<div class="col-lg-8">
+<h2 class="h5">Predicted Mental Health Index</h2>
+<p class="display-5 mb-1" id="prediction">80.9</p>
+<p id="percentile" class="text-secondary"></p>
+<div class="progress" role="progressbar" aria-label="Predicted score" aria-valuemin="0" aria-valuemax="100" style="height: 2rem">
+  <div id="meter" class="progress-bar bg-success" style="width:80.9%">80.9 / 100</div>
+</div>
+<h2 class="h5 mt-4">Input contributions in the model</h2>
+<div id="contributions" class="mt-3"></div>
+<p class="mt-3" id="interpretation"></p>
+</div>
+</div>
+:::
+
+The prediction uses the same fitted equation as the project Shiny app: `77.262571 − 2.333325 × daily use + 3.075276 × sleep − 0.417568 × stress`. Percentile placement compares the prediction with the observed dataset scores.
+
+```{=html}
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  let scores = [];
+  function update() {
+    const usage = +get('daily_usage').value;
+    const sleep = +get('sleep_duration').value;
+    const stress = +get('stress').value;
+    get('daily_out').value = usage.toFixed(1);
+    get('sleep_out').value = sleep.toFixed(1);
+    get('stress_out').value = stress;
+    const score = 77.262571 - 2.333325 * usage + 3.075276 * sleep - 0.417568 * stress;
+    const shown = score.toFixed(1);
+    get('prediction').textContent = shown;
+    get('meter').style.width = `${Math.max(0, Math.min(100, score))}%`;
+    get('meter').textContent = `${shown} / 100`;
+    get('meter').setAttribute('aria-valuenow', Math.max(0, Math.min(100, score)));
+    const pct = scores.length ? 100 * scores.filter(x => x < score).length / scores.length : null;
+    get('percentile').textContent = pct === null ? 'Dataset percentile unavailable.' : `${pct.toFixed(1)}% of students scored lower`;
+    const effects = [['Daily use', -2.333325 * usage], ['Sleep duration', 3.075276 * sleep], ['Stress', -0.417568 * stress]];
+    get('contributions').innerHTML = effects.map(([name, value]) => `<div class="d-flex justify-content-between border-bottom py-2"><span>${name}</span><span>${value >= 0 ? '+' : ''}${value.toFixed(1)} points</span></div>`).join('');
+    get('interpretation').textContent = score >= 85 ? 'Excellent predicted mental health.' : score >= 70 ? 'Above-average predicted mental health.' : score >= 60 ? 'Average predicted mental health.' : 'Below-average predicted mental health.';
+  }
+  ['daily_usage', 'sleep_duration', 'stress'].forEach(id => get(id).addEventListener('input', update));
+  fetch('Social_media_impact_on_life.csv').then(r => r.text()).then(csv => {
+    const rows = csv.trim().split(/\r?\n/);
+    const col = rows[0].split(',').indexOf('Mental_Health_Index');
+    if (col >= 0) scores = rows.slice(1).map(row => Number(row.split(',')[col])).filter(Number.isFinite);
+    update();
+  }).catch(update);
+  update();
+})();
+</script>
+```

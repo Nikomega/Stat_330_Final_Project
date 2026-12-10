@@ -5,6 +5,7 @@ project:
     - index.qmd
     - case-study.qmd
     - ai-use.qmd
+    - app.qmd
   resources:
     - .nojekyll
 
@@ -22,6 +23,8 @@ website:
         href: case-study.qmd
       - text: "AI Use"
         href: ai-use.qmd
+      - text: "Interactive App"
+        href: app.qmd
   back-to-top-navigation: true
   page-footer:
     center: "STAT 330 portfolio project"
