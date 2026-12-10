@@ -29,6 +29,8 @@ $$\widehat{\text{Mental Health Index}}
 
 > There is this app that my professor made, could you implement what we wanted to do with the python script but do it in this format instead?
 
+> Please add the Shiny app to the website.
+
 ## My decisions
 
 - **Accepted:**
