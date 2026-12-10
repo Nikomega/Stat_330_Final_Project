@@ -18,7 +18,7 @@
     "href": "ai-use.html#substantive-prompts",
     "title": "AI Use and Verification",
     "section": "Substantive prompts",
-    "text": "Substantive prompts\n\nCould you make me a python app that would take this information from someone and be able to predict the mental health effect?\n\n\nThere is this app that my professor made, could you implement what we wanted to do with the python script but do it in this format instead?"
+    "text": "Substantive prompts\n\nCould you make me a python app that would take this information from someone and be able to predict the mental health effect?\n\n\nThere is this app that my professor made, could you implement what we wanted to do with the python script but do it in this format instead?\n\n\nPlease add the Shiny app to the website."
   },
   {
     "objectID": "ai-use.html#my-decisions",
@@ -46,21 +46,21 @@
     "href": "ai-use.html#other-ai-use-if-any",
     "title": "AI Use and Verification",
     "section": "Other AI use, if any",
-    "text": "Other AI use, if any\nAsked AI to “Inform us on the 3 most important weaknesses on our project, if any, according to rubric”\nAI system and date: ChatGPT, 12/08/2026"
+    "text": "Other AI use, if any\nAsked AI to help us analyze wether the bounded nature of the dataset’s response variable would be an issue.\nAI system and date: ChatGPT, 12/08/2026"
   },
   {
     "objectID": "ai-use.html#substantive-prompts-1",
     "href": "ai-use.html#substantive-prompts-1",
     "title": "AI Use and Verification",
     "section": "Substantive prompts",
-    "text": "Substantive prompts\n\n“Use my Homework 4 to generate a template for the Final Project, make sure there are sections for interaction analysis, don’t do the analysis nor complete the code”"
+    "text": "Substantive prompts\n\n“Use my Homework 4 to generate a template for the Final Project, make sure there are sections for interaction analysis, don’t do the analysis nor complete the code”\n\n\nI asked it to help with the bound issue and it made a section for it. “As an additional implementation, add a section for assumption analysis that takes care of the fact that Mental Health Index has an upper limit” was the prompt that we used."
   },
   {
     "objectID": "ai-use.html#my-decisions-1",
     "href": "ai-use.html#my-decisions-1",
     "title": "AI Use and Verification",
     "section": "My decisions",
-    "text": "My decisions\n\nAccepted: We accepted the template that the AI put together\nChanged: We added a few things like the Assumption analysis part\nRejected or corrected: We wanted to make the plots a little better looking as the one that the AI gave us was a little hard to read. We also filled in the code because it did not do that for us."
+    "text": "My decisions\n\nAccepted: We accepted the template that the AI put together.\n\nThe bounded data section analysis appeared to be accurate so no other changes were made.\n\nChanged: We added a few things like the Assumption analysis part\n\nThe bounded section analysis did not raise concerns.\nReviewed the weaknesses and made narrative more clear. - Rejected or corrected: We wanted to make the plots a little better looking as the one that the AI gave us was a little hard to read. We also filled in the code because it did not do that for us."
   },
   {
     "objectID": "index.html",
@@ -187,5 +187,12 @@
     "title": "Prediction of Mental Health Scores in Students Based on Significant Predictors",
     "section": "Brief summary",
     "text": "Brief summary\nThis case study examined how social media usage, sleep duration, and perceived stress relate to mental health. Using regression modeling and variable selection techniques, we found that daily social media use, sleep duration, and stress levels were the strongest predictors of Mental Health Index scores. The final model showed that increased social media usage and higher stress levels were associated with lower mental health scores, while longer sleep duration was associated with higher scores.\nFrom a practical perspective, the results suggest that lifestyle factors have an important relationship with overall mental well-being. Among the variables studied, sleep had the strongest positive association with mental health, while social media use and stress had negative associations. Although the model cannot capture every factor that influences mental health, it provides meaningful insight into trends within the dataset and allows for reasonable predictions of Mental Health Index scores.\nOverall, this analysis demonstrates how statistical modeling can be used to identify important relationships in real-world data and translate those findings into actionable information. The results highlight the potential benefits of maintaining healthy sleep habits, managing stress, and being mindful of social media usage as factors that are related to better mental well-being."
+  },
+  {
+    "objectID": "app.html",
+    "href": "app.html",
+    "title": "Mental Health Index Predictor",
+    "section": "",
+    "text": "This interactive page brings the project’s Shiny predictor to the static website. Set daily social media use, sleep duration, and perceived stress to see the model’s predicted Mental Health Index. This is a model-based estimate for exploration, not a clinical assessment or causal estimate.\n\n\n\nDaily social media use:\n\n5.0\n\nhours  Sleep duration:\n\n7.0\n\nhours  Perceived stress score:\n\n15\n\n \n\n\n\nPredicted Mental Health Index\n\n\n80.9\n\n\n\n\n\n80.9 / 100\n\n\n\nInput contributions in the model\n\n\n\n\n\n\n\n\n\nThe prediction uses the same fitted equation as the project Shiny app: 77.262571 − 2.333325 × daily use + 3.075276 × sleep − 0.417568 × stress. Percentile placement compares the prediction with the observed dataset scores.\n\n\n\n\n Back to top"
   }
 ]
