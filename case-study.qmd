@@ -349,7 +349,7 @@ round(vifs, 2)
 c(max_vif = max(vifs), mean_vif = mean(vifs))
 ```
 
->
+> All VIF values are close to 1, well below standard concern thresholds of 5 or 10, indicating no concerning multicollinearity among the three predictors
 
 
 ### Interpret coefficients
