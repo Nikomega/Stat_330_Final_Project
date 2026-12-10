@@ -393,9 +393,29 @@ For a student with the specified social media usage, sleep duration, and perceiv
 
 ### Model Statistics and Performance
 
+
 ```{r}
 
+# In-sample summary statistics (R-squared, Adjusted R-squared, RSE, F-stat)
+mod_sum <- summary(final_mod)
 
+# Out-of-sample evaluation using the held-out 20% test set
+# (Refit on train_data so test_data remains strictly out-of-sample)
+final_mod_train <- lm(
+  Mental_Health_Index ~ Daily_Usage_Hours +
+    Sleep_Duration_Hours +
+    Perceived_Stress_Score,
+  data = train_data
+)
+test_pred <- predict(final_mod_train, newdata = test_data)
+
+tibble(
+  R_squared = mod_sum$r.squared,
+  Adj_R_squared = mod_sum$adj.r.squared,
+  Residual_SE = mod_sum$sigma,
+  Test_RMSE = sqrt(mean((test_data$Mental_Health_Index - test_pred)^2)),
+  Test_MAE = mean(abs(test_data$Mental_Health_Index - test_pred))
+)
 
 ```
 
